@@ -33,5 +33,6 @@ return {
       desc = "Diff against main/master",
     },
     { "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "File history" },
+    { "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "Close diffview" },
   },
 }
