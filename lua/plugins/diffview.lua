@@ -13,11 +13,8 @@ return {
       listing_style = "list",
       win_config = { width = 30 },
     },
-    hooks = {
-      -- start with the file panel hidden so the two diff panes get the full width
-      view_opened = function()
-        require("diffview.actions").toggle_files()
-      end,
+    view = {
+      default = { layout = "diff2_horizontal" },
     },
   },
   keys = {
@@ -28,7 +25,10 @@ return {
         if not b then
           return vim.notify("No main or master branch found", vim.log.levels.WARN)
         end
-        vim.cmd("DiffviewOpen " .. b .. "...HEAD")
+        -- merge-base vs working tree: includes uncommitted changes, ignores commits master gained since branching
+        local base = vim.trim(vim.fn.system({ "git", "merge-base", b, "HEAD" }))
+        if vim.v.shell_error ~= 0 then base = b end
+        vim.cmd("DiffviewOpen " .. base)
       end,
       desc = "Diff against main/master",
     },
